@@ -1,0 +1,15 @@
+# Deploy to develop stage
+deploy_develop:
+  stage: deploy
+  image: $DARKUBE_IMAGE
+  interruptible: true
+  script:
+    - >
+      darkube deploy
+      --token ${DEPLOY_TOKEN_APP_LERNO_DEV_APP_FRONTEND_HAMRAVESH_C13}
+      --app-id ${APP_ID_APP_LERNO_DEV_APP_FRONTEND_HAMRAVESH_C13}
+      --image-tag ${CI_COMMIT_SHORT_SHA}
+      --job-id ${CI_JOB_ID}
+  when: manual
+  retry:
+    max: 2

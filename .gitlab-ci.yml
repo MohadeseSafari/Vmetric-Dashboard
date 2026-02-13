@@ -1,0 +1,15 @@
+stages:
+  - build
+  - test
+  - deploy
+
+# Global variables
+variables:
+  IMAGE_ADDRESS: "registry.hamdocker.ir/lerno/app"
+  DARKUBE_IMAGE: "hamravesh.hamdocker.ir/public/darkube-cli:v1.1"
+
+include:
+  - local: "infra/ci/build.yml"
+  #  - local: "infra/ci/test.yml"
+  - local: "infra/ci/develop.yml"
+#  - local: "infra/ci/production.yml"

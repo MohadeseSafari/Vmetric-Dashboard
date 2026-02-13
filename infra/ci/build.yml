@@ -1,0 +1,15 @@
+# Build stage
+build:
+  stage: build
+  image: $DARKUBE_IMAGE
+  interruptible: true
+  script:
+    - >
+      darkube build --push
+      -t $IMAGE_ADDRESS:$CI_COMMIT_SHORT_SHA
+      -t $IMAGE_ADDRESS:$CI_COMMIT_REF_SLUG
+      --workdir .
+      --file ./Dockerfile
+      --build-context .
+  retry:
+    max: 2
