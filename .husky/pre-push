@@ -1,0 +1,4 @@
+#!/usr/bin/env sh
+
+echo "Running validation checks before push..."
+pnpm validate

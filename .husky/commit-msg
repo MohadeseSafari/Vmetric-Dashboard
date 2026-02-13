@@ -1,0 +1,25 @@
+#!/usr/bin/env sh
+commit_msg_file=$1
+commit_msg=$(cat "$commit_msg_file")
+
+# Check if commit message is empty
+if [ -z "$commit_msg" ]; then
+  echo "Error: Commit message cannot be empty"
+  exit 1
+fi
+
+# Check minimum length (at least 10 characters)
+if [ ${#commit_msg} -lt 10 ]; then
+  echo "Error: Commit message must be at least 10 characters long"
+  exit 1
+fi
+
+# Check for conventional commit format (uncomment if needed)
+ if ! echo "$commit_msg" | grep -qE "^(feat|fix|docs|style|refactor|test|chore|perf|ci|build|revert)(\(.+\))?: .{1,}"; then
+   echo "Error: Commit message must follow conventional commit format"
+   echo "Format: <type>(optional scope): <description>"
+   echo "Types: feat, fix, docs, style, refactor, test, chore, perf, ci, build, revert"
+   exit 1
+ fi
+
+exit 0

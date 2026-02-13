@@ -1,0 +1,36 @@
+# Dependencies
+node_modules
+.pnpm
+.pnpm-store
+
+# Build outputs
+.next
+out
+dist
+build
+
+# Logs
+*.log
+npm-debug.log*
+pnpm-debug.log*
+
+# Environment files
+.env
+.env.*
+
+# IDE
+.vscode
+.idea
+
+# Git
+.git
+
+# Lock files
+pnpm-lock.yaml
+package-lock.json
+yarn.lock
+
+# Other
+.DS_Store
+coverage
+.turbo
