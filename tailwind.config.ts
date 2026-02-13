@@ -1,0 +1,98 @@
+import type { Config } from "tailwindcss";
+
+const config: Config = {
+  darkMode: "class",
+  content: [
+    "./app/**/*.{ts,tsx}",
+    "./lib/**/*.{ts,tsx}",
+    "./src/**/*.{ts,tsx}",
+  ],
+  theme: {
+    extend: {
+      fontFamily: {
+        sans: ["var(--font-body)"],
+        heading: ["var(--font-heading)"],
+      },
+      colors: {
+        primary: {
+          50: "rgb(var(--primary-50) / <alpha-value>)",
+          100: "rgb(var(--primary-100) / <alpha-value>)",
+          200: "rgb(var(--primary-200) / <alpha-value>)",
+          300: "rgb(var(--primary-300) / <alpha-value>)",
+          400: "rgb(var(--primary-400) / <alpha-value>)",
+          500: "rgb(var(--primary-500) / <alpha-value>)",
+          600: "rgb(var(--primary-600) / <alpha-value>)",
+          700: "rgb(var(--primary-700) / <alpha-value>)",
+          800: "rgb(var(--primary-800) / <alpha-value>)",
+          900: "rgb(var(--primary-900) / <alpha-value>)",
+          950: "rgb(var(--primary-950) / <alpha-value>)",
+        },
+        neutral: {
+          50: "rgb(var(--neutral-50) / <alpha-value>)",
+          100: "rgb(var(--neutral-100) / <alpha-value>)",
+          200: "rgb(var(--neutral-200) / <alpha-value>)",
+          300: "rgb(var(--neutral-300) / <alpha-value>)",
+          400: "rgb(var(--neutral-400) / <alpha-value>)",
+          500: "rgb(var(--neutral-500) / <alpha-value>)",
+          600: "rgb(var(--neutral-600) / <alpha-value>)",
+          700: "rgb(var(--neutral-700) / <alpha-value>)",
+          800: "rgb(var(--neutral-800) / <alpha-value>)",
+          900: "rgb(var(--neutral-900) / <alpha-value>)",
+          950: "rgb(var(--neutral-950) / <alpha-value>)",
+        },
+        black: {
+          50: "rgb(var(--black-50) / <alpha-value>)",
+          100: "rgb(var(--black-100) / <alpha-value>)",
+          200: "rgb(var(--black-200) / <alpha-value>)",
+          300: "rgb(var(--black-300) / <alpha-value>)",
+          400: "rgb(var(--black-400) / <alpha-value>)",
+          500: "rgb(var(--black-500) / <alpha-value>)",
+          600: "rgb(var(--black-600) / <alpha-value>)",
+          700: "rgb(var(--black-700) / <alpha-value>)",
+          800: "rgb(var(--black-800) / <alpha-value>)",
+          900: "rgb(var(--black-900) / <alpha-value>)",
+          950: "rgb(var(--black-950) / <alpha-value>)",
+        },
+        gray: {
+          50: "rgb(var(--black-50) / <alpha-value>)",
+          100: "rgb(var(--black-100) / <alpha-value>)",
+          200: "rgb(var(--black-200) / <alpha-value>)",
+          300: "rgb(var(--black-300) / <alpha-value>)",
+          400: "rgb(var(--black-400) / <alpha-value>)",
+          500: "rgb(var(--black-500) / <alpha-value>)",
+          600: "rgb(var(--black-600) / <alpha-value>)",
+          700: "rgb(var(--black-700) / <alpha-value>)",
+          800: "rgb(var(--black-800) / <alpha-value>)",
+          900: "rgb(var(--black-900) / <alpha-value>)",
+          950: "rgb(var(--black-950) / <alpha-value>)",
+        },
+
+        hero: {
+          from: "rgb(var(--hero-from) / <alpha-value>)",
+          to: "rgb(var(--hero-to) / <alpha-value>)",
+        },
+        background: "rgb(var(--bg) / <alpha-value>)",
+        foreground: "rgb(var(--fg) / <alpha-value>)",
+        muted: "rgb(var(--muted) / <alpha-value>)",
+        accent: "rgb(var(--accent) / <alpha-value>)",
+        "accent-foreground": "rgb(var(--accent-foreground) / <alpha-value>)",
+        border: "rgb(var(--border) / <alpha-value>)",
+        card: "rgb(var(--card) / <alpha-value>)",
+        "card-foreground": "rgb(var(--card-foreground) / <alpha-value>)",
+        ring: "rgb(var(--ring) / <alpha-value>)",
+      },
+      borderRadius: {
+        DEFAULT: "var(--radius-md)",
+        sm: "var(--radius-sm)",
+        md: "var(--radius-md)",
+        lg: "var(--radius-lg)",
+        xl: "var(--radius-xl)",
+        "2xl": "var(--radius-2xl)",
+        full: "var(--radius-full)",
+      },
+    },
+  },
+  plugins: [],
+};
+
+export default config;

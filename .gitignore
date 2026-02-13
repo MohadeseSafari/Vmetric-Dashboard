@@ -13,10 +13,14 @@
 
 # testing
 /coverage
+coverage/
 
 # next.js
 /.next/
+.next/
 /out/
+dist/
+storybook-static/
 
 # production
 /build
@@ -136,4 +140,3 @@ docker-compose.override.yml
 # hook
 .husky/_/
 .eslintcache
-
