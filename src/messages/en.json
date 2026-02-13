@@ -1,0 +1,133 @@
+{
+  "nav": {
+    "home": "Home",
+    "dashboard": "Dashboard",
+    "games": "Games",
+    "login": "Login",
+    "demo": "UI Demo"
+  },
+  "home": {
+    "title": "Scalable Next.js Base",
+    "subtitle": "A production-ready foundation with i18n, dark mode, Chakra UI, and Tailwind.",
+    "ctaPrimary": "View Dashboard",
+    "ctaSecondary": "Browse Games"
+  },
+  "games": {
+    "title": "Top Games",
+    "empty": "No games found.",
+    "missingKey": "Add RAWG_API_KEY to see RAWG data."
+  },
+  "gameDetails": {
+    "metadataTitle": "Game",
+    "metadataMissingKeyDescription": "RAWG API key missing.",
+    "metadataFallbackDescription": "Game details",
+    "metadataNotFoundTitle": "Game not found",
+    "metadataNotFoundDescription": "Unable to load game details.",
+    "missingKey": "Missing RAWG API key.",
+    "released": "Released",
+    "unknownRelease": "\u2014",
+    "noDescription": "No description provided."
+  },
+  "dashboard": {
+    "title": "Dashboard Overview",
+    "users": "Users",
+    "products": "Products"
+  },
+  "dashboardOverview": {
+    "title": "Dashboard",
+    "subtitle": "KPI snapshot and quick access to your data feeds.",
+    "viewUsers": "View users",
+    "viewProducts": "View products",
+    "stats": {
+      "activeUsers": {
+        "label": "Active users",
+        "value": "2,412",
+        "help": "+8% vs last week"
+      },
+      "newOrders": {
+        "label": "New orders",
+        "value": "418",
+        "help": "Realtime pipeline"
+      },
+      "latency": {
+        "label": "Latency",
+        "value": "128ms",
+        "help": "P95 API response"
+      }
+    }
+  },
+  "auth": {
+    "loginTitle": "Sign in",
+    "email": "Email",
+    "password": "Password",
+    "submit": "Continue"
+  },
+  "loginPage": {
+    "noAccount": "Don't have an account?",
+    "signUp": "Sign up",
+    "title": "Sign in",
+    "usernameLabel": "Username",
+    "usernamePlaceholder": "username",
+    "passwordLabel": "Password",
+    "passwordPlaceholder": "password",
+    "rememberMe": "Remember me",
+    "forgotPassword": "Forgot password?",
+    "submit": "Sign in",
+    "requiredError": "Username and password are required.",
+    "continueWith": "Or continue with",
+    "google": "Google",
+    "github": "GitHub",
+    "legalPrefix": "By logging in you accept our",
+    "legalTerms": "Legal Terms",
+    "sideTitleLine1": "Simple, yet actionable",
+    "sideTitleLine2": "Web & Product Analytics"
+  },
+  "usersPage": {
+    "title": "Users",
+    "subtitle": "React Query table with global toast-based error handling."
+  },
+  "usersClient": {
+    "title": "Users",
+    "loading": "Loading users...",
+    "error": "Failed to load users."
+  },
+  "usersTable": {
+    "search": "Search",
+    "searchPlaceholder": "Search by name or email",
+    "apply": "Apply",
+    "refetch": "Refetch",
+    "invalidateCache": "Invalidate Cache",
+    "refreshing": "Refreshing...",
+    "loading": "Loading users...",
+    "error": "Failed to load users. A toast has been shown with details.",
+    "id": "ID",
+    "name": "Name",
+    "email": "Email",
+    "noUsers": "No users found.",
+    "pageSummary": "Page {pageNumber} of {totalPages} ({totalCount} total)",
+    "prev": "Prev",
+    "next": "Next"
+  },
+  "productsPage": {
+    "title": "Products"
+  },
+  "demo": {
+    "title": "Headless UI Select",
+    "label": "Choose a framework",
+    "subtitle": "Headless UI composability with Tailwind styling.",
+    "options": {
+      "nextJs": "Next.js",
+      "remix": "Remix",
+      "astro": "Astro",
+      "svelteKit": "SvelteKit"
+    }
+  },
+  "theme": {
+    "toggle": "Toggle theme",
+    "light": "Light",
+    "dark": "Dark"
+  },
+  "language": {
+    "label": "Language"
+  }
+}

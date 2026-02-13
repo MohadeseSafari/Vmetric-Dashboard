@@ -1,0 +1,99 @@
+:root {
+  color-scheme: light;
+
+  --font-sans:
+    ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, "Noto Sans", sans-serif,
+    "Apple Color Emoji", "Segoe UI Emoji", "Segoe UI Symbol", "Noto Color Emoji";
+  --font-serif: ui-serif, Georgia, Cambria, "Times New Roman", Times, serif;
+  --font-mono: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, "Liberation Mono", "Courier New", monospace;
+
+  /* Primary scale (from --colors-purple-*) */
+  --primary-50: 244 242 255; /* #F4F2FF */
+  --primary-100: 235 232 255; /* #EBE8FF */
+  --primary-200: 218 212 255; /* #DAD4FF */
+  --primary-300: 191 178 255; /* #BFB2FF */
+  --primary-400: 160 134 255; /* #A086FF */
+  --primary-500: 132 88 253; /* #8458FD */
+  --primary-600: 114 50 245; /* #7232F5 */
+  --primary-700: 100 32 225; /* #6420E1 */
+  --primary-800: 84 26 189; /* #541ABD */
+  --primary-900: 70 24 154; /* #46189A */
+  --primary-950: 41 12 105; /* #290C69 */
+
+  /* Neutral / black scale (from --colors-gray-*) */
+  --neutral-50: 249 250 251; /* #F9FAFB */
+  --neutral-100: 243 244 246; /* #F3F4F6 */
+  --neutral-200: 229 231 235; /* #E5E7EB */
+  --neutral-300: 209 213 219; /* #D1D5DB */
+  --neutral-400: 156 163 175; /* #9CA3AF */
+  --neutral-500: 107 114 128; /* #6B7280 */
+  --neutral-600: 75 85 99; /* #4B5563 */
+  --neutral-700: 55 65 81; /* #374151 */
+  --neutral-800: 31 41 55; /* #1F2937 */
+  --neutral-900: 17 24 39; /* #111827 */
+  --neutral-950: 3 7 18; /* #030712 */
+
+  --black-50: 249 250 251; /* #F9FAFB */
+  --black-100: 243 244 246; /* #F3F4F6 */
+  --black-200: 229 231 235; /* #E5E7EB */
+  --black-300: 209 213 219; /* #D1D5DB */
+  --black-400: 156 163 175; /* #9CA3AF */
+  --black-500: 107 114 128; /* #6B7280 */
+  --black-600: 75 85 99; /* #4B5563 */
+  --black-700: 55 65 81; /* #374151 */
+  --black-800: 31 41 55; /* #1F2937 */
+  --black-900: 17 24 39; /* #111827 */
+  --black-950: 3 7 18; /* #030712 */
+
+  /* Semantic */
+  --bg: 248 250 252; /* #F8FAFC */
+  --fg: 31 41 55; /* #1F2937 */
+  --muted: 243 244 246; /* #F3F4F6 */
+  --accent: 241 245 249; /* #F1F5F9 */
+  --accent-foreground: 31 41 55; /* #1F2937 */
+  --border: 229 231 235; /* #E5E7EB */
+  --card: 255 255 255; /* #FFFFFF */
+  --card-foreground: 31 41 55; /* #1F2937 */
+  --ring: 132 88 253; /* #8458FD */
+
+  /* Radius */
+  --radius-sm: 0.25rem;
+  --radius-md: 0.375rem;
+  --radius-lg: 0.5rem;
+  --radius-xl: 0.75rem;
+  --radius-2xl: 1rem;
+  --radius-full: 9999px;
+
+  /* Shadow */
+  --shadow-sm: 0 1px 3px 0 rgb(0 0 0 / 0.1), 0 1px 2px -1px rgb(0 0 0 / 0.1);
+  --shadow-md: 0 4px 6px -1px rgb(0 0 0 / 0.1), 0 2px 4px -2px rgb(0 0 0 / 0.1);
+  --shadow-lg: 0 10px 15px -3px rgb(0 0 0 / 0.1), 0 4px 6px -4px rgb(0 0 0 / 0.1);
+  --shadow-xl: 0 20px 25px -5px rgb(0 0 0 / 0.1), 0 8px 10px -6px rgb(0 0 0 / 0.1);
+
+  /* Motion */
+  --ease-default: cubic-bezier(0.4, 0, 0.2, 1);
+  --dur-fast: 0.15s;
+  --dur-normal: 0.2s;
+  --dur-slow: 0.3s;
+
+  /* Existing hero gradient token usage */
+  --hero-from: 96 47 196; /* #602FC4 */
+  --hero-to: 113 87 209; /* #7157D1 */
+}
+
+.dark {
+  color-scheme: dark;
+
+  --bg: 3 7 18; /* #030712 */
+  --fg: 243 244 246; /* #F3F4F6 */
+  --muted: 31 41 55; /* #1F2937 */
+  --accent: 55 65 81; /* #374151 */
+  --accent-foreground: 243 244 246; /* #F3F4F6 */
+  --border: 55 65 81; /* #374151 */
+  --card: 17 24 39; /* #111827 */
+  --card-foreground: 243 244 246; /* #F3F4F6 */
+  --ring: 160 134 255; /* #A086FF */
+
+  --hero-from: 70 24 154; /* #46189A */
+  --hero-to: 100 32 225; /* #6420E1 */
+}
