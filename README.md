@@ -9,6 +9,10 @@ Task Front is a Next.js dashboard app with locale-prefixed routes, cookie auth, 
 - Tailwind CSS + Radix UI
 - Storybook 10
 
+## UI Inspiration
+- The dashboard visual direction is inspired by Chakra UI showcase patterns.
+- Implementation remains custom and built with this project's Tailwind + Radix component system.
+
 ## Requirements
 - Node.js 20+ (Node.js 24 matches the Docker image)
 - pnpm 10+
