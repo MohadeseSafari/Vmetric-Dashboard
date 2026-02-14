@@ -12,9 +12,11 @@ export default function FloatingLocaleControls({
   locale
 }: FloatingLocaleControlsProps) {
   const pathname = usePathname() ?? "";
-  const dashboardPrefix = `/${locale}/dashboard`;
+  const segments = pathname.split("/").filter(Boolean);
+  const firstSegment = segments[0];
+  const routeRoot = firstSegment === locale ? segments[1] : firstSegment;
 
-  if (pathname.startsWith(dashboardPrefix)) {
+  if (routeRoot === "dashboard" || routeRoot === "login") {
     return null;
   }
 

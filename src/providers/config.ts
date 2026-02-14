@@ -7,7 +7,11 @@ const config = {
   APP_ENVIRONMENT: process.env.NODE_ENV ?? "production",
   DUMMYJSON_BASE_URL: process.env.NEXT_PUBLIC_BASE_URL ?? DUMMYJSON_DEFAULT_BASE_URL,
   BASE_URL_API: process.env.NEXT_PUBLIC_BASE_URL ?? DUMMYJSON_DEFAULT_BASE_URL,
-  RAWG_API_KEY: process.env.RAWG_API_KEY ?? "",
+  RAWG_API_KEY:
+    process.env.RAWG_API_KEY ??
+    process.env.NEXT_PUBLIC_RAWG_KEY ??
+    process.env.NEXT_PUBLIC_RAWG_API_KEY ??
+    "",
   RAWG_BASE_URL:
     process.env.RAWG_BASE_URL ??
     process.env.NEXT_PUBLIC_RAWG_BASE_URL ??

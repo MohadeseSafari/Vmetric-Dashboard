@@ -1,12 +1,7 @@
 "use client";
 
 import { Sheet, SheetContent, SheetTitle } from "@/src/components/ui/sheet/sheet";
-import {
-  Tooltip,
-  TooltipContent,
-  TooltipProvider,
-  TooltipTrigger
-} from "@/src/components/ui/tooltip/tooltip";
+import { Tooltip, TooltipContent, TooltipProvider, TooltipTrigger } from "@/src/components/ui/tooltip/tooltip";
 import { BrandMark } from "@/src/components/common/brand/brand-mark";
 import { cn } from "@/lib/cn";
 import { dashboardNavItems, isNavItemActive, localizeHref } from "@/lib/navigation";
@@ -57,11 +52,7 @@ function SidebarPanel({ collapsed, pathname, onNavigate }: SidebarPanelProps) {
 
       <TooltipProvider delayDuration={100}>
         <nav className="flex-1 overflow-y-auto px-3 py-4">
-          {!collapsed ? (
-            <p className="px-3 pb-2 text-[11px] font-semibold uppercase tracking-[0.14em] text-neutral-400">
-              Main
-            </p>
-          ) : null}
+          {!collapsed ? <p className="px-3 pb-2 text-[11px] font-semibold uppercase tracking-[0.14em] text-neutral-400">Main</p> : null}
 
           <div className="space-y-1">
             {dashboardNavItems.map((item) => {
@@ -79,7 +70,7 @@ function SidebarPanel({ collapsed, pathname, onNavigate }: SidebarPanelProps) {
                     collapsed ? "justify-center px-0" : "px-3",
                     active
                       ? "bg-accent text-foreground shadow-sm"
-                      : "text-neutral-600 hover:translate-x-0.5 hover:bg-accent/70 hover:text-foreground"
+                      : "text-neutral-600 dark:text-neutral-300 hover:translate-x-0.5 hover:bg-accent/70 hover:text-foreground"
                   )}
                 >
                   <span
@@ -90,10 +81,7 @@ function SidebarPanel({ collapsed, pathname, onNavigate }: SidebarPanelProps) {
                     aria-hidden="true"
                   />
                   <Icon
-                    className={cn(
-                      "h-4 w-4 shrink-0 transition-colors duration-200",
-                      active ? "text-foreground" : "text-neutral-500"
-                    )}
+                    className={cn("h-4 w-4 shrink-0 transition-colors duration-200", active ? "text-foreground" : "text-neutral-500 dark:text-neutral-300")}
                   />
                   <span
                     className={cn(
@@ -122,18 +110,14 @@ function SidebarPanel({ collapsed, pathname, onNavigate }: SidebarPanelProps) {
       </TooltipProvider>
 
       <div className="border-t border-border/80 px-3 py-3">
-        {!collapsed ? (
-          <p className="px-3 pb-2 text-[11px] font-semibold uppercase tracking-[0.14em] text-neutral-400">
-            Help
-          </p>
-        ) : null}
+        {!collapsed ? <p className="px-3 pb-2 text-[11px] font-semibold uppercase tracking-[0.14em] text-neutral-400">Help</p> : null}
 
         <Link
           href={localizeHref(pathname, "/dashboard/settings")}
           onClick={onNavigate}
           aria-label={collapsed ? "Support" : undefined}
           className={cn(
-            "group flex h-10 items-center rounded-lg text-sm text-neutral-600 transition-all duration-200 hover:translate-x-0.5 hover:bg-accent/70 hover:text-foreground focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 focus-visible:ring-offset-background",
+            "group flex h-10 items-center rounded-lg text-sm text-neutral-600 dark:text-neutral-300 transition-all duration-200 hover:translate-x-0.5 hover:bg-accent/70 hover:text-foreground focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 focus-visible:ring-offset-background",
             collapsed ? "justify-center px-0" : "px-3"
           )}
         >
@@ -152,11 +136,7 @@ function SidebarPanel({ collapsed, pathname, onNavigate }: SidebarPanelProps) {
   );
 }
 
-export default function Sidebar({
-  collapsed,
-  mobileOpen,
-  onMobileOpenChange
-}: SidebarProps) {
+export default function Sidebar({ collapsed, mobileOpen, onMobileOpenChange }: SidebarProps) {
   const pathname = usePathname();
 
   useEffect(() => {
@@ -167,7 +147,7 @@ export default function Sidebar({
     <>
       <aside
         className={cn(
-          "hidden border-r border-border/80 bg-card shadow-sm lg:flex lg:flex-col lg:transition-[width] lg:duration-300 lg:ease-in-out",
+          "hidden border-r border-border/80 bg-card shadow-sm lg:sticky lg:top-0 lg:flex lg:h-screen lg:shrink-0 lg:flex-col lg:transition-[width] lg:duration-300 lg:ease-in-out",
           collapsed ? "lg:w-[88px]" : "lg:w-[286px]"
         )}
       >
@@ -175,20 +155,11 @@ export default function Sidebar({
       </aside>
 
       <Sheet open={mobileOpen} onOpenChange={onMobileOpenChange}>
-        <SheetContent
-          side="left"
-          className="w-[286px] border-r border-border bg-card p-0 shadow-xl sm:max-w-[320px]"
-        >
+        <SheetContent side="left" className="w-[286px] border-r border-border bg-card p-0 shadow-xl sm:max-w-[320px]">
           <SheetTitle className="sr-only">Navigation menu</SheetTitle>
-          <SidebarPanel
-            collapsed={false}
-            pathname={pathname}
-            onNavigate={() => onMobileOpenChange(false)}
-          />
+          <SidebarPanel collapsed={false} pathname={pathname} onNavigate={() => onMobileOpenChange(false)} />
         </SheetContent>
       </Sheet>
     </>
   );
 }
-
-

@@ -91,19 +91,19 @@ export default function UsersTable({
                 </TableCell>
 
                 <TableCell className="w-[200px]">
-                  <p className="truncate text-neutral-600" title={emailLabel}>
+                  <p className="truncate text-neutral-700 dark:text-white" title={emailLabel}>
                     {emailLabel}
                   </p>
                 </TableCell>
 
                 <TableCell className="w-[96px]">
-                  <p className="truncate capitalize text-neutral-600" title={roleLabel}>
+                  <p className="truncate capitalize text-neutral-700 dark:text-white" title={roleLabel}>
                     {roleLabel}
                   </p>
                 </TableCell>
 
                 <TableCell className="w-[120px]">
-                  <p className="truncate text-neutral-600" title={companyLabel}>
+                  <p className="truncate text-neutral-700 dark:text-white" title={companyLabel}>
                     {companyLabel}
                   </p>
                 </TableCell>

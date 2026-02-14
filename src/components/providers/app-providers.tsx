@@ -24,7 +24,6 @@ export default function AppProviders({
       attribute="class"
       defaultTheme="light"
       enableSystem={false}
-      disableTransitionOnChange
       storageKey="task-front-theme"
     >
       <AppQueryProvider>

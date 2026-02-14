@@ -1,12 +1,7 @@
 "use client";
 
-import {
-  ChevronLeft,
-  ChevronRight,
-  ChevronsLeft,
-  ChevronsRight,
-  MoreHorizontal
-} from "lucide-react";
+import { ChevronLeft, ChevronRight, ChevronsLeft, ChevronsRight, MoreHorizontal } from "lucide-react";
+import AdvancedSelect, { type AdvancedSelectItem } from "@/src/components/ui/advanced-select/advanced-select";
 import { Button } from "@/src/components/ui/button/button";
 import { cn } from "@/lib/cn";
 import type { PageItem, PaginationProps } from "./types";
@@ -23,30 +18,18 @@ function getPageItems(currentPage: number, totalPages: number): PageItem[] {
   }
 
   if (currentPage >= totalPages - 3) {
-    return [
-      1,
-      "ellipsis",
-      totalPages - 4,
-      totalPages - 3,
-      totalPages - 2,
-      totalPages - 1,
-      totalPages
-    ];
+    return [1, "ellipsis", totalPages - 4, totalPages - 3, totalPages - 2, totalPages - 1, totalPages];
   }
 
-  return [
-    1,
-    "ellipsis",
-    currentPage - 1,
-    currentPage,
-    currentPage + 1,
-    "ellipsis",
-    totalPages
-  ];
+  return [1, "ellipsis", currentPage - 1, currentPage, currentPage + 1, "ellipsis", totalPages];
 }
 
 function clampPage(page: number, totalPages: number) {
   return Math.max(1, Math.min(totalPages, page));
+}
+
+function resolveSingleValue(value: string | string[]): string {
+  return Array.isArray(value) ? (value[0] ?? "") : value;
 }
 
 export default function Pagination({
@@ -59,44 +42,40 @@ export default function Pagination({
   layout = "default",
   onPageChange,
   onPageSizeChange,
-  className
+  className,
 }: PaginationProps) {
   const totalPages = Math.max(1, Math.ceil(total / pageSize));
   const currentPage = clampPage(page, totalPages);
   const pageItems = getPageItems(currentPage, totalPages);
+  const pageSizeItems: AdvancedSelectItem[] = pageSizeOptions.map((sizeOption) => ({
+    label: String(sizeOption),
+    value: String(sizeOption),
+  }));
 
   const startItem = total === 0 ? 0 : (currentPage - 1) * pageSize + 1;
   const endItem = Math.min(total, currentPage * pageSize);
 
   if (layout === "table") {
     return (
-      <section
-        className={cn("rounded-xl border border-border bg-card p-4", className)}
-        aria-label="Pagination"
-      >
+      <section className={cn("rounded-xl border border-border bg-card p-4", className)} aria-label="Pagination">
         <div className="flex flex-col gap-3 lg:flex-row lg:items-center lg:justify-between">
           <p className="text-sm text-neutral-500">
-            {selectedCount !== undefined
-              ? `${selectedCount} of ${total} row(s) selected.`
-              : `Showing ${startItem}-${endItem} of ${total}`}
+            {selectedCount !== undefined ? `${selectedCount} of ${total} row(s) selected.` : `Showing ${startItem}-${endItem} of ${total}`}
           </p>
 
           <div className="flex flex-wrap items-center gap-3">
-            <label className="flex items-center gap-2 text-sm text-neutral-500">
+            <div className="flex items-center gap-2 text-sm text-neutral-500">
               <span>Rows per page</span>
-              <select
-                value={pageSize}
-                onChange={(event) => onPageSizeChange(Number(event.target.value))}
+              <AdvancedSelect
+                value={String(pageSize)}
+                onChange={(nextValue) => onPageSizeChange(Number(resolveSingleValue(nextValue)))}
                 disabled={disabled}
-                className="h-9 rounded-md border border-border bg-background px-2 text-sm text-foreground shadow-sm outline-none transition-colors duration-150 focus-visible:ring-2 focus-visible:ring-ring"
-              >
-                {pageSizeOptions.map((sizeOption) => (
-                  <option key={sizeOption} value={sizeOption}>
-                    {sizeOption}
-                  </option>
-                ))}
-              </select>
-            </label>
+                items={pageSizeItems}
+                searchable={false}
+                className="min-w-[84px]"
+                triggerClassName="h-9 min-w-[84px] px-2"
+              />
+            </div>
 
             <p className="text-sm text-foreground">
               Page {currentPage} of {totalPages}
@@ -151,33 +130,24 @@ export default function Pagination({
   }
 
   return (
-    <section
-      className={cn(
-        "space-y-3 rounded-xl border border-border bg-card p-4",
-        className
-      )}
-      aria-label="Pagination"
-    >
+    <section className={cn("space-y-3 rounded-xl border border-border bg-card p-4", className)} aria-label="Pagination">
       <div className="flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">
         <p className="text-sm text-neutral-500">
           Showing {startItem}-{endItem} of {total}
         </p>
 
-        <label className="flex items-center gap-2 text-sm text-neutral-500">
+        <div className="flex items-center gap-2 text-sm text-neutral-500">
           <span>Rows per page</span>
-          <select
-            value={pageSize}
-            onChange={(event) => onPageSizeChange(Number(event.target.value))}
+          <AdvancedSelect
+            value={String(pageSize)}
+            onChange={(nextValue) => onPageSizeChange(Number(resolveSingleValue(nextValue)))}
             disabled={disabled}
-            className="h-9 rounded-md border border-border bg-background px-2 text-sm text-foreground shadow-sm outline-none transition-colors duration-150 focus-visible:ring-2 focus-visible:ring-ring"
-          >
-            {pageSizeOptions.map((sizeOption) => (
-              <option key={sizeOption} value={sizeOption}>
-                {sizeOption}
-              </option>
-            ))}
-          </select>
-        </label>
+            items={pageSizeItems}
+            searchable={false}
+            className="min-w-[84px]"
+            triggerClassName="h-9 min-w-[84px] px-2"
+          />
+        </div>
       </div>
 
       <div className="flex flex-wrap items-center gap-2">
@@ -194,10 +164,7 @@ export default function Pagination({
         <div className="flex flex-wrap items-center gap-1">
           {pageItems.map((item, index) =>
             item === "ellipsis" ? (
-              <span
-                key={`ellipsis-${index}`}
-                className="inline-flex h-9 w-9 items-center justify-center text-neutral-500"
-              >
+              <span key={`ellipsis-${index}`} className="inline-flex h-9 w-9 items-center justify-center text-neutral-500">
                 <MoreHorizontal className="h-4 w-4" />
               </span>
             ) : (
@@ -228,5 +195,3 @@ export default function Pagination({
     </section>
   );
 }
-
-

@@ -1,18 +1,12 @@
 "use client";
 
 import { useEffect, useMemo, useState } from "react";
+import { Lightbulb } from "lucide-react";
 import { z } from "zod";
 import { Button } from "@/src/components/ui/button/button";
-import {
-  Dialog,
-  DialogContent,
-  DialogDescription,
-  DialogFooter,
-  DialogHeader,
-  DialogTitle
-} from "@/src/components/ui/dialog/dialog";
+import { Dialog, DialogContent, DialogDescription, DialogFooter, DialogHeader, DialogTitle } from "@/src/components/ui/dialog/dialog";
+import AdvancedSelect, { type AdvancedSelectItem } from "@/src/components/ui/advanced-select/advanced-select";
 import { Input } from "@/src/components/ui/input/input";
-import { Select } from "@/src/components/ui/select/select";
 import type { CreateUserPayload, UpdateUserPayload, User } from "@/types/users";
 
 type UserFormDialogMode = "create" | "edit";
@@ -32,13 +26,13 @@ const userFormSchema = z.object({
   email: z.string().trim().email("Enter a valid email."),
   phone: z.string().trim().min(3, "Phone is required."),
   gender: z.enum(["male", "female"], {
-    message: "Select a gender."
+    message: "Select a gender.",
   }),
   age: z.coerce.number().int().min(1, "Age must be at least 1.").max(120, "Age must be below 121."),
   username: z.string().trim().min(3, "Username must be at least 3 characters."),
   role: z.enum(["admin", "moderator", "user"]).optional(),
   companyName: z.string().trim().optional(),
-  companyTitle: z.string().trim().optional()
+  companyTitle: z.string().trim().optional(),
 });
 
 type UserFormValues = {
@@ -56,6 +50,22 @@ type UserFormValues = {
 
 type UserFormErrors = Partial<Record<keyof UserFormValues, string>>;
 
+const NO_ROLE_VALUE = "__none_role__";
+const GENDER_ITEMS: AdvancedSelectItem[] = [
+  { label: "Female", value: "female" },
+  { label: "Male", value: "male" },
+];
+const ROLE_ITEMS: AdvancedSelectItem[] = [
+  { label: "No role", value: NO_ROLE_VALUE },
+  { label: "Admin", value: "admin" },
+  { label: "Moderator", value: "moderator" },
+  { label: "User", value: "user" },
+];
+
+function resolveSingleValue(value: string | string[]): string {
+  return Array.isArray(value) ? (value[0] ?? "") : value;
+}
+
 function resolveDefaultGender(user?: User | null): "male" | "female" {
   return user?.gender === "female" ? "female" : "male";
 }
@@ -69,23 +79,13 @@ function toInitialValues(user?: User | null): UserFormValues {
     gender: resolveDefaultGender(user),
     age: typeof user?.age === "number" ? String(user.age) : "",
     username: user?.username ?? "",
-    role:
-      user?.role === "admin" || user?.role === "moderator" || user?.role === "user"
-        ? user.role
-        : "",
+    role: user?.role === "admin" || user?.role === "moderator" || user?.role === "user" ? user.role : "",
     companyName: user?.company?.name ?? "",
-    companyTitle: user?.company?.title ?? ""
+    companyTitle: user?.company?.title ?? "",
   };
 }
 
-export default function UserFormDialog({
-  open,
-  onOpenChange,
-  mode,
-  user,
-  isSubmitting = false,
-  onSubmit
-}: UserFormDialogProps) {
+export default function UserFormDialog({ open, onOpenChange, mode, user, isSubmitting = false, onSubmit }: UserFormDialogProps) {
   const initialValues = useMemo(() => toInitialValues(user), [user]);
   const [values, setValues] = useState<UserFormValues>(initialValues);
   const [errors, setErrors] = useState<UserFormErrors>({});
@@ -99,13 +99,10 @@ export default function UserFormDialog({
     setErrors({});
   }, [initialValues, open]);
 
-  function updateValue<Key extends keyof UserFormValues>(
-    key: Key,
-    value: UserFormValues[Key]
-  ) {
+  function updateValue<Key extends keyof UserFormValues>(key: Key, value: UserFormValues[Key]) {
     setValues((previous) => ({
       ...previous,
-      [key]: value
+      [key]: value,
     }));
 
     if (errors[key]) {
@@ -122,7 +119,7 @@ export default function UserFormDialog({
 
     const parsed = userFormSchema.safeParse({
       ...values,
-      role: values.role || undefined
+      role: values.role || undefined,
     });
 
     if (!parsed.success) {
@@ -155,19 +152,16 @@ export default function UserFormDialog({
         parsed.data.companyName || parsed.data.companyTitle
           ? {
               name: parsed.data.companyName || undefined,
-              title: parsed.data.companyTitle || undefined
+              title: parsed.data.companyTitle || undefined,
             }
-          : undefined
+          : undefined,
     };
 
     await Promise.resolve(onSubmit(payload));
   }
 
   const title = mode === "create" ? "Add user" : "Edit user";
-  const description =
-    mode === "create"
-      ? "Create a new user record."
-      : `Update user #${user?.id ?? ""}.`;
+  const description = mode === "create" ? "Create a new user record." : `Update user #${user?.id ?? ""}.`;
 
   return (
     <Dialog open={open} onOpenChange={onOpenChange}>
@@ -178,6 +172,17 @@ export default function UserFormDialog({
         </DialogHeader>
 
         <form className="mt-4 space-y-4" onSubmit={handleSubmit}>
+          {mode === "create" ? (
+            <div className="flex items-start gap-3 rounded-xl border border-amber-200 bg-amber-50 px-4 py-3 text-amber-900 dark:border-amber-900/40 dark:bg-amber-950/30 dark:text-amber-100">
+              <Lightbulb className="mt-0.5 h-5 w-5 shrink-0" aria-hidden="true" />
+              <p className="text-sm leading-6">
+                Adding a new user will not add it into the server.
+                <br />
+                It will simulate a POST request and will return the new created user with a new id.
+              </p>
+            </div>
+          ) : null}
+
           <div className="grid gap-4 sm:grid-cols-2">
             <Input
               label="First Name"
@@ -208,18 +213,16 @@ export default function UserFormDialog({
               errorText={errors.phone}
               size="md"
             />
-            <Select
-              label="Gender"
-              value={values.gender}
-              onChange={(event) =>
-                updateValue("gender", event.target.value as "male" | "female")
-              }
-              errorText={errors.gender}
-              size="md"
-            >
-              <option value="female">Female</option>
-              <option value="male">Male</option>
-            </Select>
+            <div className="space-y-1.5">
+              <AdvancedSelect
+                label="Gender"
+                value={values.gender}
+                onChange={(nextValue) => updateValue("gender", resolveSingleValue(nextValue) as "male" | "female")}
+                items={GENDER_ITEMS}
+                searchable={false}
+              />
+              {errors.gender ? <p className="text-xs font-medium text-red-500">{errors.gender}</p> : null}
+            </div>
             <Input
               label="Age"
               type="number"
@@ -236,23 +239,19 @@ export default function UserFormDialog({
               errorText={errors.username}
               size="md"
             />
-            <Select
-              label="Role"
-              value={values.role}
-              onChange={(event) =>
-                updateValue(
-                  "role",
-                  (event.target.value as UserFormValues["role"]) || ""
-                )
-              }
-              errorText={errors.role}
-              size="md"
-            >
-              <option value="">No role</option>
-              <option value="admin">Admin</option>
-              <option value="moderator">Moderator</option>
-              <option value="user">User</option>
-            </Select>
+            <div className="space-y-1.5">
+              <AdvancedSelect
+                label="Role"
+                value={values.role || NO_ROLE_VALUE}
+                onChange={(nextValue) => {
+                  const resolvedValue = resolveSingleValue(nextValue);
+                  updateValue("role", resolvedValue === NO_ROLE_VALUE ? "" : (resolvedValue as UserFormValues["role"]));
+                }}
+                items={ROLE_ITEMS}
+                searchable={false}
+              />
+              {errors.role ? <p className="text-xs font-medium text-red-500">{errors.role}</p> : null}
+            </div>
             <Input
               label="Company Name"
               value={values.companyName}
@@ -270,12 +269,7 @@ export default function UserFormDialog({
           </div>
 
           <DialogFooter>
-            <Button
-              type="button"
-              variant="secondary"
-              onClick={() => onOpenChange(false)}
-              disabled={isSubmitting}
-            >
+            <Button type="button" variant="secondary" onClick={() => onOpenChange(false)} disabled={isSubmitting}>
               Cancel
             </Button>
             <Button type="submit" disabled={isSubmitting}>
@@ -287,4 +281,3 @@ export default function UserFormDialog({
     </Dialog>
   );
 }
-

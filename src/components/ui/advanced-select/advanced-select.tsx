@@ -2,13 +2,7 @@
 
 import { Listbox, Transition } from "@headlessui/react";
 import { Check, ChevronDown, Search, X } from "lucide-react";
-import {
-  Fragment,
-  type MouseEvent,
-  type ReactNode,
-  useMemo,
-  useState
-} from "react";
+import { Fragment, type MouseEvent, type ReactNode, useMemo, useState } from "react";
 import { cn } from "@/lib/cn";
 import VirtualList, { type VirtualListRow } from "../virtual-list/virtual-list";
 import type { AdvancedSelectItem, AdvancedSelectProps, GroupedItems } from "./types";
@@ -29,19 +23,10 @@ function includesTerm(item: AdvancedSelectItem, term: string) {
     return true;
   }
 
-  return (
-    item.keywords?.some((keyword) =>
-      keyword.toLowerCase().includes(normalizedTerm)
-    ) ?? false
-  );
+  return item.keywords?.some((keyword) => keyword.toLowerCase().includes(normalizedTerm)) ?? false;
 }
 
-function buildTriggerLabel(args: {
-  multiple: boolean;
-  selectedCount: number;
-  selectedItemLabel?: string;
-  placeholder: string;
-}) {
+function buildTriggerLabel(args: { multiple: boolean; selectedCount: number; selectedItemLabel?: string; placeholder: string }) {
   if (args.multiple) {
     if (args.selectedCount === 0) {
       return args.placeholder;
@@ -66,7 +51,7 @@ export default function AdvancedSelect({
   maxPanelHeight = 320,
   virtualizationThreshold = 30,
   className,
-  triggerClassName
+  triggerClassName,
 }: AdvancedSelectProps) {
   const [query, setQuery] = useState("");
 
@@ -75,20 +60,17 @@ export default function AdvancedSelect({
       if (Array.isArray(value)) {
         return value;
       }
-      return value ? [value] : [];
+      return value === null ? [] : [value];
     }
 
     if (Array.isArray(value)) {
       return value.slice(0, 1);
     }
 
-    return value ? [value] : [];
+    return value === null ? [] : [value];
   }, [multiple, value]);
 
-  const selectedValueSet = useMemo(
-    () => new Set(selectedValues),
-    [selectedValues]
-  );
+  const selectedValueSet = useMemo(() => new Set(selectedValues), [selectedValues]);
 
   const selectedSingleValue = selectedValues[0] ?? "";
   const selectedSingleItem = items.find((item) => item.value === selectedSingleValue);
@@ -104,9 +86,11 @@ export default function AdvancedSelect({
 
   const groupedItems = useMemo<GroupedItems[]>(() => {
     const groupedMap = new Map<string, AdvancedSelectItem[]>();
+    const hasExplicitGroup = filteredItems.some((item) => Boolean(item.group?.trim()));
+    const fallbackGroupLabel = hasExplicitGroup ? "Options" : "";
 
     for (const item of filteredItems) {
-      const groupLabel = item.group?.trim() || "Options";
+      const groupLabel = item.group?.trim() || fallbackGroupLabel;
       const groupBucket = groupedMap.get(groupLabel);
 
       if (groupBucket) {
@@ -118,18 +102,13 @@ export default function AdvancedSelect({
 
     return Array.from(groupedMap.entries()).map(([groupLabel, groupItems]) => ({
       label: groupLabel,
-      items: groupItems
+      items: groupItems,
     }));
   }, [filteredItems]);
 
-  const selectableValues = useMemo(
-    () => filteredItems.filter((item) => !item.disabled).map((item) => item.value),
-    [filteredItems]
-  );
+  const selectableValues = useMemo(() => filteredItems.filter((item) => !item.disabled).map((item) => item.value), [filteredItems]);
 
-  const allSelectableSelected =
-    selectableValues.length > 0 &&
-    selectableValues.every((optionValue) => selectedValueSet.has(optionValue));
+  const allSelectableSelected = selectableValues.length > 0 && selectableValues.every((optionValue) => selectedValueSet.has(optionValue));
 
   const renderOption = useMemo(() => {
     return (item: AdvancedSelectItem): ReactNode => (
@@ -159,27 +138,24 @@ export default function AdvancedSelect({
 
   const virtualRows = useMemo<VirtualListRow[]>(() => {
     return groupedItems.flatMap((group) => [
-      {
-        key: `group-${group.label}`,
-        size: GROUP_ROW_HEIGHT,
-        content: (
-          <p className="px-2 py-1 text-xs font-semibold uppercase tracking-wide text-neutral-500">
-            {group.label}
-          </p>
-        )
-      },
+      ...(group.label
+        ? [
+            {
+              key: `group-${group.label || "__ungrouped__"}`,
+              size: GROUP_ROW_HEIGHT,
+              content: <p className="px-2 py-1 text-xs font-semibold uppercase tracking-wide text-neutral-500">{group.label}</p>,
+            },
+          ]
+        : []),
       ...group.items.map((item) => ({
         key: `option-${item.value}`,
         size: OPTION_ROW_HEIGHT,
-        content: renderOption(item)
-      }))
+        content: renderOption(item),
+      })),
     ]);
   }, [groupedItems, renderOption]);
 
-  const totalVirtualHeight = virtualRows.reduce(
-    (height, row) => height + (row.size ?? OPTION_ROW_HEIGHT),
-    0
-  );
+  const totalVirtualHeight = virtualRows.reduce((height, row) => height + (row.size ?? OPTION_ROW_HEIGHT), 0);
   const shouldVirtualize = filteredItems.length >= virtualizationThreshold;
   const virtualListHeight = Math.min(maxPanelHeight, totalVirtualHeight);
 
@@ -187,7 +163,7 @@ export default function AdvancedSelect({
     multiple,
     selectedCount,
     selectedItemLabel: selectedSingleItem?.label,
-    placeholder
+    placeholder,
   });
 
   const handleChange = (nextValue: string | string[]) => {
@@ -196,7 +172,7 @@ export default function AdvancedSelect({
       return;
     }
 
-    onChange(Array.isArray(nextValue) ? nextValue[0] ?? "" : nextValue);
+    onChange(Array.isArray(nextValue) ? (nextValue[0] ?? "") : nextValue);
   };
 
   const handleSelectAll = (event: MouseEvent<HTMLButtonElement>) => {
@@ -207,9 +183,7 @@ export default function AdvancedSelect({
       return;
     }
 
-    const mergedValues = Array.from(
-      new Set([...selectedValues, ...selectableValues])
-    );
+    const mergedValues = Array.from(new Set([...selectedValues, ...selectableValues]));
     onChange(mergedValues);
   };
 
@@ -226,9 +200,7 @@ export default function AdvancedSelect({
 
   return (
     <div className={cn("grid gap-1.5", className)}>
-      {label ? (
-        <label className="text-sm font-medium text-foreground">{label}</label>
-      ) : null}
+      {label ? <label className="text-sm font-medium text-foreground">{label}</label> : null}
 
       <Listbox
         value={(multiple ? selectedValues : selectedSingleValue) as never}
@@ -247,19 +219,9 @@ export default function AdvancedSelect({
                 triggerClassName
               )}
             >
-              <span
-                className={cn(
-                  "truncate",
-                  selectedCount === 0 && "text-neutral-500"
-                )}
-              >
-                {triggerLabel}
-              </span>
+              <span className={cn("truncate", selectedCount === 0 && "text-neutral-500")}>{triggerLabel}</span>
               <ChevronDown
-                className={cn(
-                  "h-4 w-4 text-neutral-500 transition-transform duration-200",
-                  open && "rotate-180"
-                )}
+                className={cn("h-4 w-4 text-neutral-500 transition-transform duration-200", open && "rotate-180")}
                 aria-hidden="true"
               />
             </Listbox.Button>
@@ -311,9 +273,7 @@ export default function AdvancedSelect({
                       onClick={handleSelectAll}
                       className={cn(
                         "rounded-md px-2 py-1 text-xs font-medium transition-colors duration-150",
-                        allSelectableSelected
-                          ? "bg-accent text-foreground"
-                          : "text-neutral-600 hover:bg-accent hover:text-foreground"
+                        allSelectableSelected ? "bg-accent text-foreground" : "text-neutral-600 hover:bg-accent hover:text-foreground"
                       )}
                     >
                       Select all
@@ -331,22 +291,16 @@ export default function AdvancedSelect({
 
                 <div className="p-1">
                   {filteredItems.length === 0 ? (
-                    <div className="px-3 py-6 text-center text-sm text-neutral-500">
-                      {emptyText}
-                    </div>
+                    <div className="px-3 py-6 text-center text-sm text-neutral-500">{emptyText}</div>
                   ) : shouldVirtualize ? (
-                    <VirtualList
-                      rows={virtualRows}
-                      height={virtualListHeight}
-                      defaultRowSize={OPTION_ROW_HEIGHT}
-                    />
+                    <VirtualList rows={virtualRows} height={virtualListHeight} defaultRowSize={OPTION_ROW_HEIGHT} />
                   ) : (
                     <div className="max-h-72 space-y-1 overflow-y-auto pr-1">
                       {groupedItems.map((group) => (
-                        <div key={group.label} className="space-y-1">
-                          <p className="px-2 py-1 text-xs font-semibold uppercase tracking-wide text-neutral-500">
-                            {group.label}
-                          </p>
+                        <div key={group.label || "__ungrouped__"} className="space-y-1">
+                          {group.label ? (
+                            <p className="px-2 py-1 text-xs font-semibold uppercase tracking-wide text-neutral-500">{group.label}</p>
+                          ) : null}
                           {group.items.map((item) => renderOption(item))}
                         </div>
                       ))}
@@ -361,4 +315,3 @@ export default function AdvancedSelect({
     </div>
   );
 }
-

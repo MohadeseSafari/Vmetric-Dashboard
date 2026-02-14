@@ -5,20 +5,9 @@ import { useMemo } from "react";
 import AdvancedSelect, { type AdvancedSelectItem } from "@/src/components/ui/advanced-select/advanced-select";
 import { Button } from "@/src/components/ui/button/button";
 import { Input } from "@/src/components/ui/input/input";
-import { Select } from "@/src/components/ui/select/select";
-import {
-  Tooltip,
-  TooltipContent,
-  TooltipProvider,
-  TooltipTrigger
-} from "@/src/components/ui/tooltip/tooltip";
+import { Tooltip, TooltipContent, TooltipProvider, TooltipTrigger } from "@/src/components/ui/tooltip/tooltip";
 import { cn } from "@/lib/cn";
-import type {
-  Category,
-  ProductSortBy,
-  ProductViewMode,
-  SortOrder
-} from "@/types/products";
+import type { Category, ProductSortBy, ProductViewMode, SortOrder } from "@/types/products";
 
 type ProductsToolbarProps = {
   searchValue: string;
@@ -38,6 +27,14 @@ type ProductsToolbarProps = {
 };
 
 type SortSelectValue = "default" | "title:asc" | "title:desc" | "price:asc" | "price:desc";
+
+const PRODUCT_SORT_OPTIONS: AdvancedSelectItem[] = [
+  { label: "Relevance", value: "default" },
+  { label: "Title (A-Z)", value: "title:asc" },
+  { label: "Title (Z-A)", value: "title:desc" },
+  { label: "Price (Low to High)", value: "price:asc" },
+  { label: "Price (High to Low)", value: "price:desc" },
+];
 
 function toSortSelectValue(sortBy?: ProductSortBy, order?: SortOrder): SortSelectValue {
   if (!sortBy) {
@@ -59,6 +56,10 @@ function parseSortSelectValue(value: SortSelectValue): {
   return { sortBy, order };
 }
 
+function resolveSingleValue(value: string | string[]): string {
+  return Array.isArray(value) ? (value[0] ?? "") : value;
+}
+
 export default function ProductsToolbar({
   searchValue,
   onSearchValueChange,
@@ -73,20 +74,20 @@ export default function ProductsToolbar({
   onViewModeChange,
   onClearFilters,
   showClearFilters = false,
-  className
+  className,
 }: ProductsToolbarProps) {
   const categoryItems = useMemo<AdvancedSelectItem[]>(() => {
     const allCategoryItem: AdvancedSelectItem = {
       value: "",
       label: "All categories",
-      group: "All"
+      group: "All",
     };
 
     const dynamicItems = categories.map((category) => ({
       value: category.slug,
       label: category.name,
       group: category.popular ? "Popular" : category.group,
-      keywords: [category.slug, category.name]
+      keywords: [category.slug, category.name],
     }));
 
     return [allCategoryItem, ...dynamicItems];
@@ -104,7 +105,7 @@ export default function ProductsToolbar({
           size="md"
           startAdornment={<Search className="h-4 w-4" />}
           containerProps={{
-            className: "w-full"
+            className: "w-full",
           }}
         />
 
@@ -112,7 +113,7 @@ export default function ProductsToolbar({
           label="Category"
           value={categoryValue ?? ""}
           onChange={(nextValue) => {
-            const resolvedValue = Array.isArray(nextValue) ? nextValue[0] ?? "" : nextValue;
+            const resolvedValue = Array.isArray(nextValue) ? (nextValue[0] ?? "") : nextValue;
             onCategoryChange(resolvedValue || null);
           }}
           items={categoryItems}
@@ -121,21 +122,17 @@ export default function ProductsToolbar({
           searchable
         />
 
-        <Select
+        <AdvancedSelect
           label="Sort by"
-          size="md"
           value={sortValue}
-          onChange={(event) => {
-            const nextSort = parseSortSelectValue(event.target.value as SortSelectValue);
+          onChange={(nextValue) => {
+            const resolvedValue = resolveSingleValue(nextValue) as SortSelectValue;
+            const nextSort = parseSortSelectValue(resolvedValue);
             onSortChange(nextSort.sortBy, nextSort.order);
           }}
-        >
-          <option value="default">Relevance</option>
-          <option value="title:asc">Title (A-Z)</option>
-          <option value="title:desc">Title (Z-A)</option>
-          <option value="price:asc">Price (Low to High)</option>
-          <option value="price:desc">Price (High to Low)</option>
-        </Select>
+          items={PRODUCT_SORT_OPTIONS}
+          searchable={false}
+        />
 
         <div className="flex flex-wrap items-center justify-end gap-2 xl:pb-0.5">
           <TooltipProvider delayDuration={100}>
@@ -179,12 +176,7 @@ export default function ProductsToolbar({
           </TooltipProvider>
 
           {showClearFilters ? (
-            <Button
-              variant="secondary"
-              size="sm"
-              leftIcon={<X className="h-4 w-4" />}
-              onClick={onClearFilters}
-            >
+            <Button variant="secondary" size="sm" leftIcon={<X className="h-4 w-4" />} onClick={onClearFilters}>
               Clear filters
             </Button>
           ) : null}
@@ -193,5 +185,3 @@ export default function ProductsToolbar({
     </section>
   );
 }
-
-

@@ -4,7 +4,6 @@ import { Search } from "lucide-react";
 import { useMemo } from "react";
 import { Button } from "@/src/components/ui/button/button";
 import { Input } from "@/src/components/ui/input/input";
-import { Select } from "@/src/components/ui/select/select";
 import type { Category, ProductSortBy, SortOrder } from "@/types/products";
 import AdvancedSelect, { type AdvancedSelectItem } from "@/src/components/ui/advanced-select/advanced-select";
 
@@ -23,6 +22,14 @@ type ProductsFiltersBarProps = {
 };
 
 type SortSelectValue = "default" | "title:asc" | "title:desc" | "price:asc" | "price:desc";
+
+const PRODUCT_SORT_OPTIONS: AdvancedSelectItem[] = [
+  { label: "Relevance", value: "default" },
+  { label: "Title (A-Z)", value: "title:asc" },
+  { label: "Title (Z-A)", value: "title:desc" },
+  { label: "Price (Low to High)", value: "price:asc" },
+  { label: "Price (High to Low)", value: "price:desc" },
+];
 
 function toSortSelectValue(sortBy?: ProductSortBy, order?: SortOrder): SortSelectValue {
   if (!sortBy) {
@@ -44,6 +51,10 @@ function parseSortSelectValue(value: SortSelectValue): {
   return { sortBy, order };
 }
 
+function resolveSingleValue(value: string | string[]): string {
+  return Array.isArray(value) ? (value[0] ?? "") : value;
+}
+
 export default function ProductsFiltersBar({
   searchValue,
   onSearchValueChange,
@@ -55,20 +66,20 @@ export default function ProductsFiltersBar({
   order,
   onSortChange,
   onClearFilters,
-  disableClear = false
+  disableClear = false,
 }: ProductsFiltersBarProps) {
   const categoryItems = useMemo<AdvancedSelectItem[]>(() => {
     const allCategoryItem: AdvancedSelectItem = {
       value: "",
       label: "All categories",
-      group: "All"
+      group: "All",
     };
 
     const dynamicItems = categories.map((category) => ({
       value: category.slug,
       label: category.name,
       group: category.popular ? "Popular" : category.group,
-      keywords: [category.slug, category.name]
+      keywords: [category.slug, category.name],
     }));
 
     return [allCategoryItem, ...dynamicItems];
@@ -86,7 +97,7 @@ export default function ProductsFiltersBar({
           size="md"
           startAdornment={<Search className="h-4 w-4" />}
           containerProps={{
-            className: "w-full"
+            className: "w-full",
           }}
         />
 
@@ -94,9 +105,7 @@ export default function ProductsFiltersBar({
           label="Category"
           value={categoryValue ?? ""}
           onChange={(nextValue) => {
-            const resolvedValue = Array.isArray(nextValue)
-              ? nextValue[0] ?? ""
-              : nextValue;
+            const resolvedValue = Array.isArray(nextValue) ? (nextValue[0] ?? "") : nextValue;
 
             onCategoryChange(resolvedValue || null);
           }}
@@ -106,34 +115,22 @@ export default function ProductsFiltersBar({
           searchable
         />
 
-        <Select
+        <AdvancedSelect
           label="Sort by"
-          size="md"
           value={sortValue}
-          onChange={(event) => {
-            const nextSort = parseSortSelectValue(event.target.value as SortSelectValue);
+          onChange={(nextValue) => {
+            const resolvedValue = resolveSingleValue(nextValue) as SortSelectValue;
+            const nextSort = parseSortSelectValue(resolvedValue);
             onSortChange(nextSort.sortBy, nextSort.order);
           }}
-        >
-          <option value="default">Relevance</option>
-          <option value="title:asc">Title (A-Z)</option>
-          <option value="title:desc">Title (Z-A)</option>
-          <option value="price:asc">Price (Low to High)</option>
-          <option value="price:desc">Price (High to Low)</option>
-        </Select>
+          items={PRODUCT_SORT_OPTIONS}
+          searchable={false}
+        />
 
-        <Button
-          variant="secondary"
-          size="md"
-          onClick={onClearFilters}
-          disabled={disableClear}
-        >
+        <Button variant="secondary" size="md" onClick={onClearFilters} disabled={disableClear}>
           Clear filters
         </Button>
       </div>
     </section>
   );
 }
-
-
-

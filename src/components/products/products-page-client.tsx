@@ -93,7 +93,7 @@ export default function ProductsPageClient() {
         </div>
       </header>
 
-      <div className="sticky top-[4.5rem] z-20 -mx-1 px-1 pb-0.5 pt-1 backdrop-blur-sm">
+      <div className="-mx-1 px-1 pb-0.5 pt-1 backdrop-blur-sm">
         {isInitialLoading && categoriesQuery.isLoading ? (
           <ProductsFiltersSkeleton />
         ) : (

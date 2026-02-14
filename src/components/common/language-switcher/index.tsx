@@ -1,38 +1,55 @@
 "use client";
 
 import { cn } from "@/lib/cn";
-import { useLocale } from "next-intl";
-import { usePathname, useRouter } from "next/navigation";
+import { defaultLocale, locales, type Locale } from "@/i18n/routing";
 import { useDictionary } from "@/i18n/use-dictionary";
-import { locales, type Locale } from "@/i18n/routing";
-import { Languages } from "lucide-react";
+import { useLanguage } from "@/providers/language-provider";
+import { useLocale } from "next-intl";
+import { usePathname, useRouter, useSearchParams } from "next/navigation";
 
 type LanguageSwitcherProps = {
   className?: string;
 };
 
+const localePrefixPattern = new RegExp(`^/(${locales.join("|")})(?=/|$)`);
+
+function stripLocalePrefix(pathname: string): string {
+  const strippedPath = pathname.replace(localePrefixPattern, "");
+  return strippedPath.length > 0 ? strippedPath : "/";
+}
+
+function localizePath(pathname: string, locale: Locale): string {
+  const normalizedPath = stripLocalePrefix(pathname);
+
+  if (locale === defaultLocale) {
+    return normalizedPath;
+  }
+
+  return normalizedPath === "/" ? `/${locale}` : `/${locale}${normalizedPath}`;
+}
+
 export default function LanguageSwitcher({ className }: LanguageSwitcherProps) {
   const locale = useLocale() as Locale;
   const router = useRouter();
   const pathname = usePathname() ?? "/";
+  const searchParams = useSearchParams();
+  const { setLang } = useLanguage();
   const t = useDictionary("language");
 
   const currentLocaleIndex = locales.indexOf(locale);
   const nextLocale =
     locales[(currentLocaleIndex + 1 + locales.length) % locales.length] ?? locales[0];
 
-  const handleChange = (nextLocale: Locale) => {
-    if (nextLocale === locale) {
+  const handleChange = (targetLocale: Locale) => {
+    if (targetLocale === locale) {
       return;
     }
 
-    const segments = pathname.split("/");
-    if (segments.length > 1) {
-      segments[1] = nextLocale;
-    }
+    setLang(targetLocale);
 
-    const nextPath = segments.join("/") || `/${nextLocale}`;
-    router.replace(nextPath);
+    const nextPath = localizePath(pathname, targetLocale);
+    const query = searchParams.toString();
+    router.replace(query ? `${nextPath}?${query}` : nextPath);
   };
 
   return (
@@ -42,17 +59,11 @@ export default function LanguageSwitcher({ className }: LanguageSwitcherProps) {
       aria-label={`${t("label")}: ${locale.toUpperCase()} -> ${nextLocale.toUpperCase()}`}
       title={`${t("label")}: ${locale.toUpperCase()} -> ${nextLocale.toUpperCase()}`}
       className={cn(
-        "inline-flex h-9 items-center gap-2 rounded-xl border border-border/80 bg-card/95 px-2.5 text-neutral-600 shadow-sm transition-all duration-200 hover:-translate-y-0.5 hover:bg-accent hover:text-foreground focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 focus-visible:ring-offset-background",
+        "inline-flex h-9 items-center rounded-md border border-border/80 bg-card/95 px-2.5 text-neutral-600 dark:text-neutral-200 shadow-sm transition-all duration-200 hover:-translate-y-0.5 hover:bg-accent hover:text-foreground focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 focus-visible:ring-offset-background",
         className
       )}
     >
-      <span
-        className="grid h-5 w-5 place-items-center rounded-md bg-primary-100 text-primary-600 dark:bg-primary-500/15 dark:text-primary-300"
-        aria-hidden="true"
-      >
-        <Languages className="h-3.5 w-3.5" />
-      </span>
-      <span className="min-w-7 text-center text-[11px] font-semibold uppercase tracking-[0.08em] text-foreground">
+      <span className="text-center text-[11px] font-semibold uppercase tracking-[0.08em] text-foreground">
         {locale.toUpperCase()}
       </span>
     </button>

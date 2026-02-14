@@ -47,7 +47,7 @@ function IconActionButton({
             variant="ghost"
             size="sm"
             className={cn(
-              "h-8 w-8 p-0 text-neutral-600 transition-all duration-150 hover:-translate-y-px hover:bg-accent/80 hover:text-foreground focus-visible:ring-primary-400",
+              "h-8 w-8 p-0 text-neutral-600 dark:text-neutral-200 transition-all duration-150 hover:-translate-y-px hover:bg-accent/80 hover:text-foreground focus-visible:ring-primary-400",
               className
             )}
             onClick={onClick}
@@ -118,7 +118,7 @@ export default function TableActions({
             label="Delete user"
             onClick={onDelete}
             disabled={deleteDisabled}
-            className="text-red-600 hover:bg-red-50 hover:text-red-700"
+            className="text-red-600 hover:bg-red-50 hover:text-red-700 dark:text-red-400 dark:hover:bg-red-950/40 dark:hover:text-red-300"
           />
         ) : null}
       </div>

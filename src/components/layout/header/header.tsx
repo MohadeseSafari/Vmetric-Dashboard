@@ -98,7 +98,7 @@ function IconButton({ children, className, ...props }: IconButtonProps) {
     <button
       type="button"
       className={cn(
-        "inline-flex h-9 w-9 items-center justify-center rounded-lg border border-border bg-background text-neutral-600 shadow-sm transition-colors duration-200 hover:bg-accent hover:text-foreground focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 focus-visible:ring-offset-background",
+        "inline-flex h-9 w-9 items-center justify-center rounded-lg border border-border bg-background text-neutral-600 dark:text-neutral-200 shadow-sm transition-colors duration-200 hover:bg-accent hover:text-foreground focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 focus-visible:ring-offset-background",
         className
       )}
       {...props}
@@ -116,7 +116,7 @@ function SearchField({ id }: { id: string }) {
       </label>
       <div className="relative">
         <Search
-          className="pointer-events-none absolute left-3 top-1/2 h-4 w-4 -translate-y-1/2 text-neutral-400"
+          className="pointer-events-none absolute left-3 top-1/2 h-4 w-4 -translate-y-1/2 text-neutral-400 dark:text-neutral-300"
           aria-hidden="true"
         />
         <input
@@ -157,7 +157,7 @@ function NotificationsMenu({
           </span>
         </IconButton>
       </DropdownMenuTrigger>
-      <DropdownMenuContent align="end" className="w-[330px] p-2">
+      <DropdownMenuContent align="end" className="w-82.5 p-2">
         <div className="flex items-center justify-between px-2 py-1.5">
           <DropdownMenuLabel className="p-0">Notifications</DropdownMenuLabel>
           <button
@@ -221,22 +221,23 @@ function UserMenu({ isSigningOut, onSignOut }: UserMenuProps) {
         </DropdownMenuLabel>
         <DropdownMenuSeparator />
         <DropdownMenuItem>
-          <User className="mr-2 h-4 w-4 text-neutral-500" aria-hidden="true" />
+          <User className="mr-2 h-4 w-4 text-neutral-500 dark:text-neutral-300" aria-hidden="true" />
           Profile
         </DropdownMenuItem>
         <DropdownMenuItem>
-          <Settings className="mr-2 h-4 w-4 text-neutral-500" aria-hidden="true" />
+          <Settings className="mr-2 h-4 w-4 text-neutral-500 dark:text-neutral-300" aria-hidden="true" />
           Account settings
         </DropdownMenuItem>
         <DropdownMenuSeparator />
         <DropdownMenuItem
+          className="text-red-600 focus:bg-red-50 focus:text-red-700 dark:focus:bg-red-950/40 data-disabled:text-red-300"
           disabled={isSigningOut}
           onSelect={(event) => {
             event.preventDefault();
             onSignOut();
           }}
         >
-          <LogOut className="mr-2 h-4 w-4 text-neutral-500" aria-hidden="true" />
+          <LogOut className="mr-2 h-4 w-4" aria-hidden="true" />
           {isSigningOut ? "Signing out..." : "Sign out"}
         </DropdownMenuItem>
       </DropdownMenuContent>
@@ -278,7 +279,7 @@ export default function Header({
   );
 
   return (
-    <header className="sticky top-0 z-30 border-b border-border/80 bg-background/95 backdrop-blur supports-[backdrop-filter]:bg-background/85">
+    <header className="sticky top-0 z-30 border-b border-border/80 bg-background/95 backdrop-blur supports-backdrop-filter:bg-background/85">
       <TooltipProvider delayDuration={100}>
         <div className="flex items-start gap-3 px-4 py-3 sm:px-6 lg:px-8">
           <div className="flex items-center gap-2 pt-0.5">
@@ -337,7 +338,7 @@ export default function Header({
                         </Link>
                       )}
                       {!isLast ? (
-                        <ChevronRight className="h-3.5 w-3.5 text-neutral-400" aria-hidden="true" />
+                        <ChevronRight className="h-3.5 w-3.5 text-neutral-400 dark:text-neutral-300" aria-hidden="true" />
                       ) : null}
                     </li>
                   );
@@ -423,7 +424,7 @@ export default function Header({
                   <MoreHorizontal className="h-4 w-4" aria-hidden="true" />
                 </IconButton>
               </DropdownMenuTrigger>
-              <DropdownMenuContent align="end" className="w-[250px] p-3">
+              <DropdownMenuContent align="end" className="w-62.5 p-3">
                 <p className="px-1 text-xs font-semibold uppercase tracking-wide text-neutral-500">
                   Quick settings
                 </p>
