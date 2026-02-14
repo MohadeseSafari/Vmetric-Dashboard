@@ -19,7 +19,7 @@ export default function DashboardShell({ children }: DashboardShellProps) {
         <Sidebar collapsed={isCollapsed} mobileOpen={mobileOpen} onMobileOpenChange={setMobileOpen} />
         <div className="flex min-w-0 flex-1 flex-col overflow-hidden">
           <Header isCollapsed={isCollapsed} onToggleSidebar={toggleCollapsed} onOpenMobileSidebar={() => setMobileOpen(true)} />
-          <main className="dashboard-content-scroll flex-1 overflow-y-auto overscroll-contain px-4 py-5 sm:px-6 sm:py-6 lg:px-8 lg:py-8">
+          <main className="dashboard-content-scroll flex-1 overflow-x-hidden overflow-y-auto overscroll-contain px-4 py-5 sm:px-6 sm:py-6 lg:px-8 lg:py-8">
             <div className="mx-auto w-full max-w-7xl">{children}</div>
           </main>
         </div>

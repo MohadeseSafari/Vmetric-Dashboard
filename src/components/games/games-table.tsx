@@ -164,10 +164,10 @@ export default function GamesTable({
 
   return (
     <div className="overflow-hidden rounded-xl border border-border bg-card shadow-sm">
-      <Table>
+      <Table className="table-fixed">
         <TableHeader>
           <TableRow>
-            <TableHead>
+            <TableHead className="w-[36%]">
               <SortButton
                 label="Name"
                 column="name"
@@ -175,7 +175,7 @@ export default function GamesTable({
                 onOrderingChange={onOrderingChange}
               />
             </TableHead>
-            <TableHead>
+            <TableHead className="w-[10%]">
               <SortButton
                 label="Rating"
                 column="rating"
@@ -183,7 +183,7 @@ export default function GamesTable({
                 onOrderingChange={onOrderingChange}
               />
             </TableHead>
-            <TableHead>
+            <TableHead className="w-[14%]">
               <SortButton
                 label="Released"
                 column="released"
@@ -191,15 +191,15 @@ export default function GamesTable({
                 onOrderingChange={onOrderingChange}
               />
             </TableHead>
-            <TableHead>Genres</TableHead>
-            <TableHead>Platforms</TableHead>
-            <TableHead className="text-right">Actions</TableHead>
+            <TableHead className="w-[16%]">Genres</TableHead>
+            <TableHead className="w-[18%]">Platforms</TableHead>
+            <TableHead className="w-[6%] text-right">Actions</TableHead>
           </TableRow>
         </TableHeader>
         <TableBody>
           {games.map((game) => (
             <TableRow key={game.id}>
-              <TableCell>
+              <TableCell className="w-[36%]">
                 <div className="flex items-center gap-3">
                   <ImageWithSkeleton
                     src={game.background_image}
@@ -212,28 +212,28 @@ export default function GamesTable({
                   <div className="min-w-0">
                     <Link
                       href={localizeHref(pathname, `${gamesBasePath}/${game.id}`)}
-                      className="line-clamp-1 text-sm font-semibold text-foreground transition-colors duration-150 hover:text-primary-700 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2"
-                    >
-                      {game.name}
-                    </Link>
-                    <p className="mt-1 line-clamp-1 text-xs text-neutral-500">{game.slug}</p>
-                  </div>
+                    className="line-clamp-1 text-sm font-semibold text-foreground transition-colors duration-150 hover:text-primary-700 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2"
+                  >
+                    {game.name}
+                  </Link>
+                  <p className="mt-1 line-clamp-1 text-xs text-neutral-500">{game.slug}</p>
                 </div>
-              </TableCell>
-              <TableCell>
-                <span className="inline-flex items-center gap-1.5 text-sm font-medium text-foreground">
-                  <Star className="h-3.5 w-3.5 text-amber-500" aria-hidden="true" />
-                  {typeof game.rating === "number" ? game.rating.toFixed(1) : "N/A"}
-                </span>
-              </TableCell>
-              <TableCell>{formatDate(game.released)}</TableCell>
-              <TableCell>
-                <div className="flex flex-wrap gap-1.5">
-                  {(game.genres ?? []).slice(0, 2).map((genre) => (
-                    <Badge key={genre.id} variant="secondary" className="font-normal">
-                      {genre.name}
-                    </Badge>
-                  ))}
+              </div>
+            </TableCell>
+            <TableCell className="w-[10%] whitespace-nowrap">
+              <span className="inline-flex items-center gap-1.5 text-sm font-medium text-foreground">
+                <Star className="h-3.5 w-3.5 text-amber-500" aria-hidden="true" />
+                {typeof game.rating === "number" ? game.rating.toFixed(1) : "N/A"}
+              </span>
+            </TableCell>
+            <TableCell className="w-[14%] whitespace-nowrap">{formatDate(game.released)}</TableCell>
+            <TableCell className="w-[16%]">
+              <div className="flex flex-wrap gap-1.5 overflow-hidden">
+                {(game.genres ?? []).slice(0, 2).map((genre) => (
+                  <Badge key={genre.id} variant="secondary" className="font-normal">
+                    {genre.name}
+                  </Badge>
+                ))}
                   {(game.genres?.length ?? 0) > 2 ? (
                     <Badge variant="outline">+{(game.genres?.length ?? 0) - 2}</Badge>
                   ) : null}
@@ -242,10 +242,10 @@ export default function GamesTable({
                   ) : null}
                 </div>
               </TableCell>
-              <TableCell>
-                <span className="line-clamp-2 text-sm text-neutral-600">{formatPlatforms(game)}</span>
+              <TableCell className="w-[18%]">
+                <span className="line-clamp-2 text-sm text-neutral-600 break-words">{formatPlatforms(game)}</span>
               </TableCell>
-              <TableCell className="text-right">
+              <TableCell className="w-[6%] text-right whitespace-nowrap">
                 <TableActions
                   viewHref={localizeHref(pathname, `${gamesBasePath}/${game.id}`)}
                   className="justify-end"

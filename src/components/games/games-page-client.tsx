@@ -87,7 +87,7 @@ export default function GamesPageClient() {
         </div>
       </header>
 
-      <div className="sticky top-18 z-20 -mx-1 px-1 pb-0.5 pt-1 backdrop-blur-sm">
+      <div className="-mx-1 px-1 pb-0.5 pt-1 backdrop-blur-sm">
         {isInitialLoading && genresQuery.isLoading && platformsQuery.isLoading ? (
           <GamesFiltersSkeleton />
         ) : (

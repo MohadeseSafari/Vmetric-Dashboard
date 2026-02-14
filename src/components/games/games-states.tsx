@@ -53,21 +53,21 @@ export function GamesFiltersSkeleton() {
 export function GamesTableSkeleton({ rows = 10 }: GamesRowsSkeletonProps) {
   return (
     <div className="overflow-hidden rounded-xl border border-border bg-card shadow-sm">
-      <Table>
+      <Table className="table-fixed">
         <TableHeader>
           <TableRow>
-            <TableHead>Name</TableHead>
-            <TableHead>Rating</TableHead>
-            <TableHead>Released</TableHead>
-            <TableHead>Genres</TableHead>
-            <TableHead>Platforms</TableHead>
-            <TableHead className="text-right">Actions</TableHead>
+            <TableHead className="w-[36%]">Name</TableHead>
+            <TableHead className="w-[10%]">Rating</TableHead>
+            <TableHead className="w-[14%]">Released</TableHead>
+            <TableHead className="w-[16%]">Genres</TableHead>
+            <TableHead className="w-[18%]">Platforms</TableHead>
+            <TableHead className="w-[6%] text-right">Actions</TableHead>
           </TableRow>
         </TableHeader>
         <TableBody>
           {Array.from({ length: rows }, (_, index) => (
             <TableRow key={index}>
-              <TableCell>
+              <TableCell className="w-[36%]">
                 <div className="flex items-center gap-3">
                   <Skeleton className="h-14 w-14 rounded-md" />
                   <div className="space-y-2">
@@ -76,22 +76,22 @@ export function GamesTableSkeleton({ rows = 10 }: GamesRowsSkeletonProps) {
                   </div>
                 </div>
               </TableCell>
-              <TableCell>
+              <TableCell className="w-[10%]">
                 <Skeleton className="h-4 w-16" />
               </TableCell>
-              <TableCell>
+              <TableCell className="w-[14%]">
                 <Skeleton className="h-4 w-24" />
               </TableCell>
-              <TableCell>
+              <TableCell className="w-[16%]">
                 <div className="flex gap-2">
                   <Skeleton className="h-6 w-16 rounded-full" />
                   <Skeleton className="h-6 w-16 rounded-full" />
                 </div>
               </TableCell>
-              <TableCell>
+              <TableCell className="w-[18%]">
                 <Skeleton className="h-4 w-36" />
               </TableCell>
-              <TableCell>
+              <TableCell className="w-[6%]">
                 <div className="ml-auto w-fit">
                   <Skeleton className="h-8 w-20 rounded-md" />
                 </div>
